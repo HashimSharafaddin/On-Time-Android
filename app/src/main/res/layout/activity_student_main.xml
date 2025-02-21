@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="0dp"
+        android:background="@color/white"
+        android:id="@+id/drawer_layout">
+
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/white"
+                android:orientation="vertical">
+
+<!--                <com.google.android.material.appbar.AppBarLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:elevation="0.5dp"-->
+<!--                    android:background="@android:color/transparent"-->
+<!--                    >-->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:elevation="0dp"
+                        android:background="@drawable/bg_curved_top_bar"
+                        >
+
+                    <androidx.appcompat.widget.Toolbar
+                        android:id="@+id/drawer_toolbar"
+                        android:layout_width="match_parent"
+                        android:fitsSystemWindows="true"
+                        android:layout_height="?attr/actionBarSize"
+                        android:background="@android:color/transparent"
+                        app:layout_collapseMode="pin"
+                        app:theme="@style/toolbar_theme"
+                        android:elevation="0dp"
+                        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+                        app:titleTextAppearance="@style/ToolbarTextAppearance"
+                        />
+
+
+                        <RelativeLayout
+                            android:id="@+id/rlSwitchVisitsTransactions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:rotation="180"
+                            android:elevation="0dp"
+                            android:paddingBottom="5dp"
+                            android:layout_marginBottom="0dp"
+                            >
+
+
+
+                            <com.google.android.material.tabs.TabLayout
+                                android:id="@+id/switchClasses"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginTop="5dp"
+                                android:layout_marginBottom="5dp"
+
+                                app:tabPaddingStart="35dp"
+                                app:tabPaddingEnd="35dp"
+                                app:tabMaxWidth="0dp"
+                                app:tabMinWidth="120dp"
+                                android:layout_gravity="center"
+                                app:singleSelection="true"
+                                app:tabGravity="fill"
+                                android:background="@drawable/bg_btn_toggle_off"
+                                app:tabIndicator="@drawable/bg_tab_indicator"
+                                app:tabIndicatorColor="@color/grey_blue3"
+                                app:tabSelectedTextColor="@color/white"
+                                app:tabTextColor="@color/grey_blue3"
+                                app:tabIndicatorFullWidth="true"
+                                app:tabIndicatorAnimationMode="linear"
+                                android:elevation="0dp"
+                                app:tabRippleColor="@color/grey"
+                                app:tabMode="scrollable"
+                                app:tabIndicatorAnimationDuration="300"
+                                android:layout_centerHorizontal="true"
+                                android:layout_centerVertical="true"
+                                android:rotation="180"
+                                app:tabTextAppearance="@style/tab_text"
+                                >
+
+
+                                <com.google.android.material.tabs.TabItem
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAllCaps="false"
+                                    android:text="@string/today"
+                                    android:outlineProvider="bounds"/>
+
+
+
+                                <com.google.android.material.tabs.TabItem
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAllCaps="false"
+                                    android:text="@string/all"
+                                    android:outlineProvider="bounds"/>
+
+
+                            </com.google.android.material.tabs.TabLayout>
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+
+<!--                </com.google.android.material.appbar.AppBarLayout>-->
+
+
+
+
+
+
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    >
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="5dp"
+                        >
+
+
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvClassesForStudent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="5dp"
+                            tools:listitem="@layout/item_student_class"
+                            />
+
+
+                    </LinearLayout>
+                </ScrollView>
+
+            </LinearLayout>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/nav_view"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            app:headerLayout="@layout/drawer_header_student"
+            android:background="@color/white"
+            android:elevation="0dp"
+            android:layout_gravity="start"/>
+
+    </androidx.drawerlayout.widget.DrawerLayout>
+
+
+</layout>

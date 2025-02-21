@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_instructor"
+    app:startDestination="@id/homeInstructorFragment">
+
+    <fragment
+        android:id="@+id/homeInstructorFragment"
+        android:name="com.examples.ontime.activities.instructor.main.homeInstructor.HomeInstructorFragment"
+        android:label="fragment_home_instructor"
+        tools:layout="@layout/fragment_home_instructor" />
+
+    <fragment
+        android:id="@+id/allClassesInstructorFragment"
+        android:name="com.examples.ontime.activities.instructor.main.allClasses.AllClassesInstructorFragment"
+        android:label="fragment_all_classes_instructor"
+        tools:layout="@layout/fragment_all_classes_instructor" />
+
+
+</navigation>

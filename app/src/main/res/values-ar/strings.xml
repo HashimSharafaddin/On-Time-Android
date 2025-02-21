@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">On Time</string>
+    <string name="create_hotspot">Create hotspot</string>
+    <string name="server_socket">Start Server</string>
+
+    <string name="start_discovery">Start Discovery</string>
+
+
+
+
+    <string name="connect">Connect</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <string name="scan_qr_code">قم بمسح الكود</string>
+    <string name="connect_to_hotspot">إتصال</string>
+    <string name="send">إرسال</string>
+
+    <string name="main">الرئيسية</string>
+    <string name="classes">الفصول</string>
+    <string name="subjects">المواد</string>
+    <string name="data">البيانات</string>
+    <string name="data_update">تحديث البيانات</string>
+    <string name="data_transfer">ترحيل البيانات</string>
+    <string name="all">الكل</string>
+    <string name="today">اليوم</string>
+    <string name="class_inf">بيانات الفصل</string>
+    <string name="lectures">المحاضرات</string>
+    <string name="lbl_presents">حضور</string>
+    <string name="lbl_absents">غياب</string>
+    <string name="start">ابدأ</string>
+    <string name="finish">انهاء</string>
+    <string name="ok">حسناً</string>
+    <string name="take_att">أخذ الحضور</string>
+    <string name="report_att">التقرير</string>
+    <string name="lbl_students">الطلاب</string>
+    <string name="welcome">مرحباً مجدداً</string>
+    <string name="logout">تسجيل الخروج</string>
+    <string name="login">تسجيل الدخول</string>
+
+
+
+    <string name="turn_on_wifi">يجب تشغيل ال WIFI</string>
+    <string name="turn_off_wifi">يجب إطفاء ال WIFI</string>
+    <string name="turn_on_location">GPS يجب تشغيل خدمة تحديد الموقع</string>
+    <string name="all_permission">يجب منح الإذن</string>
+    <string name="disable_hotspot">يجب إطفاء نقطة الوصول النشطة</string>
+
+
+    <string name="email">البريد الالكتروني</string>
+    <string name="password">كلمة المرور</string>
+    <string name="academic_num">الرقم الأكاديمي</string>
+    <string name="login_option">خيارات الدخول</string>
+    <string name="instructor">مدرس</string>
+    <string name="student">طالب</string>
+    <string name="please_wait">يرجى الانتظار</string>
+    <string name="attendance_done">تم التحضير</string>
+
+    <string name="connection_tip1">Scan the QR code to connect to network.</string>
+    <string name="connection_tip2">When you are connected then click Check connection button.</string>
+
+
+
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeInstructorFragment"
+        android:title="@string/main"
+        android:icon="@drawable/ic_home_"
+        />
+
+
+
+    <item
+        android:id="@+id/allClassesInstructorFragment"
+        android:title="@string/classes"
+        android:icon="@drawable/ic_books"
+        />
+
+
+
+</menu>
