@@ -28,7 +28,7 @@ public class WebServiceConnection {
 
 
     private ApiInterface apiService;
-    private String Server_URL = "http://192.168.1.6/smartAttendance/";
+    private String Server_URL = "http://192.168.1.4/smartAttendance/";
 
     public WebServiceConnection() {
          initRetrofit();

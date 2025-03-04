@@ -132,18 +132,18 @@
 
 
 
-                <ScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    >
+<!--                <ScrollView-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="match_parent"-->
+<!--                    >-->
 
 
-                    <LinearLayout
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
+                        android:layout_height="match_parent"
                         android:paddingHorizontal="5dp"
                         >
+
 
 
 
@@ -155,9 +155,19 @@
                             tools:listitem="@layout/item_student_class"
                             />
 
+                        <ProgressBar
+                            android:id="@+id/progressParr"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"
+                            android:progressTint="@color/green"
+                            android:foregroundTint="@color/green"
+                            android:secondaryProgressTint="@color/green"
+                            />
 
-                    </LinearLayout>
-                </ScrollView>
+                    </RelativeLayout>
+<!--                </ScrollView>-->
 
             </LinearLayout>
 

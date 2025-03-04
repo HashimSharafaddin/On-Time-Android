@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.location.LocationManager;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -11,6 +12,8 @@ import android.util.Log;
 import android.widget.Toast;
 import androidx.core.app.ActivityCompat;
 import androidx.lifecycle.ViewModelProvider;
+
+import com.examples.ontime.R;
 import com.examples.ontime.activities.base.BaseActivity;
 import com.examples.ontime.activities.student.main.StudentMainViewModel;
 import com.examples.ontime.activities.student.submitAttendance.SubmitAttendanceActivity;
@@ -67,26 +70,22 @@ public class ConnectToServerActivity extends BaseActivity {
                 return;
             }
 
-
             if (ActivityCompat.checkSelfPermission(getApplicationContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST);
-                Toast.makeText(context, "Enable LOCATION_PERMISSION please", Toast.LENGTH_LONG).show();
+                Toast.makeText(context, getString(R.string.all_permission), Toast.LENGTH_LONG).show();
+                return;
+            }
+
+
+            LocationManager locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+            if (!locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+                Toast.makeText(context, getString(R.string.turn_on_location), Toast.LENGTH_LONG).show();
+                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                startActivity(intent);
                 return;
             }
 
             openQRScanner();
-        });
-
-
-        binding.send.setOnClickListener(view -> {
-            ClientMessage message = new ClientMessage(1,"ConnectionRequest","1");
-
-//            SocketManager socketManager = null;
-//            if (socketManager==null){
-//                socketManager    =   SocketManager.getInstance();
-//            }
-//            socketManager.sendConnectionMessage(message.toJSON());
-//            SocketManager.getInstance().sendMessage(message.toJSON());
         });
 
     }
@@ -114,8 +113,6 @@ public class ConnectToServerActivity extends BaseActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
         if (result != null) {
-            Toast.makeText(getApplicationContext(),"onActivityResult",Toast.LENGTH_SHORT).show();
-
             if (result.getContents() != null) {
                 String scannedData = result.getContents();
                 Log.e(TAG, "onActivityResult: " +scannedData );
@@ -184,107 +181,6 @@ public class ConnectToServerActivity extends BaseActivity {
     protected void onPause() {
         super.onPause();
     }
-
-
-
-
-
-
-
-
-
-//    public  void extractQrCodeData(String qrCodeString) {
-//        try {
-//            // Convert the QR code string into a JSONObject
-//            JSONObject jsonObject = new JSONObject(qrCodeString);
-//
-//            // Extract values
-//            String ssid = jsonObject.getString("ssid");
-//            String password = jsonObject.getString("password");
-//            String ip = jsonObject.getString("ip");
-//            int port = jsonObject.getInt("port"); // Since port is an integer
-//
-//            connectToWiFi(ssid, password);
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//            System.out.println("Invalid QR Code Data");
-//        }
-//    }
-//
-//
-//    public void connectToWiFi(String ssid, String password) {
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-//            connectUsingNetworkSpecifier(ssid, password);
-//        }
-//        else {
-//            connectUsingWifiManager(ssid, password);
-//        }
-//    }
-//
-//    private void connectUsingWifiManager(String ssid, String password) {
-//        WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-//
-//
-//        WifiConfiguration wifiConfig = new WifiConfiguration();
-//        wifiConfig.SSID = "\"" + ssid + "\""; // Wrap SSID in quotes
-//        wifiConfig.preSharedKey = "\"" + password + "\""; // Wrap password in quotes
-//
-//        int netId = wifiManager.addNetwork(wifiConfig);
-//        if (netId != -1) {
-//            wifiManager.disconnect();
-//            wifiManager.enableNetwork(netId, true);
-//            wifiManager.reconnect();
-//            Toast.makeText(this, "Connected to " + ssid, Toast.LENGTH_SHORT).show();
-//        }
-//
-//        else {
-////            Toast.makeText(this, "Failed to connect to " + ssid, Toast.LENGTH_SHORT).show();
-////            Log.e(TAG, "onActivityResult: " +scannedData );
-//
-//        }
-//    }
-//
-//    @RequiresApi(api = Build.VERSION_CODES.Q)
-//    private void connectUsingNetworkSpecifier(String ssid, String password) {
-//        WifiNetworkSpecifier wifiNetworkSpecifier = new WifiNetworkSpecifier.Builder()
-//                .setSsid(ssid)
-//                .setWpa2Passphrase(password)
-//                .build();
-//
-//        NetworkRequest networkRequest = new NetworkRequest.Builder()
-//                .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
-//                .setNetworkSpecifier(wifiNetworkSpecifier)
-//                .build();
-//
-//        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-//        connectivityManager.requestNetwork(networkRequest, new ConnectivityManager.NetworkCallback() {
-//            @Override
-//            public void onAvailable(Network network) {
-//                connectivityManager.bindProcessToNetwork(network); // Bind the process to the network
-//                Toast.makeText(ConnectToServerActivity.this, "Connected to " + ssid, Toast.LENGTH_SHORT).show();
-//            }
-//
-//            @Override
-//            public void onUnavailable() {
-//                Toast.makeText(ConnectToServerActivity.this, "onUnavailable Failed to connect to " + ssid, Toast.LENGTH_SHORT).show();
-//            }
-//        });
-//    }
-
-//    String hostIp;
-//    void sendMessage(){
-//
-//        if (hostIp==null)
-//            hostIp = getHotspotIpAddress(getApplicationContext());
-//
-//        if (hostIp!=null){
-//            new Thread(new MyClientThread("ConnectionRequest",hostIp)).start();
-//
-////            ClientThread clientThread = new ClientThread(hostIp,2999, "Hello from ClientThread!");
-////            clientThread.start();
-//        }
-//
-//    }
 
 
 }

@@ -58,16 +58,11 @@ public class SubmitAttendanceActivity extends BaseActivity {
     }
 
 
-    Handler handler = new Handler();
+    Handler handler ;
 
-
-
-    String hostIp;
     void sendMsgToHost(String message){
-        if (hostIp==null) hostIp = getHotspotIpAddress(getApplicationContext());
-        if (hostIp!=null){
-            handler.postDelayed(() -> {ClientSocketManager.getInstance().sendMessage(message);}, 500);
-        }
+        handler =  new Handler();
+        handler.postDelayed(() -> {ClientSocketManager.getInstance().sendMessage(message);}, 500);
     }
 
 
@@ -75,22 +70,21 @@ public class SubmitAttendanceActivity extends BaseActivity {
 
 
     void sendAttendanceMessage(){
+//        Toast.makeText(context, "sendAttendanceMessage", Toast.LENGTH_SHORT).show();
         String sId = SharedPreferenceHelper.getSharedPreferenceString(this,studentID,"");
         String sAcademicNo = SharedPreferenceHelper.getSharedPreferenceString(this,studentAcademicNo,"");
         String classID = getIntent().getStringExtra("c_id");
         String msg = "class_id="+classID+"&user_id="+sId+"&academic_no="+sAcademicNo;
 
         ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.SubmitPresent.getValue(),msg,studentAcademicNo);
-
         binding.ivProgress.setVisibility(View.VISIBLE);
-
         sendMsgToHost(message.toJSON());
     }
 
 
     void sendFinishMessage(){
         String msg = "Finish";
-        ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.SubmitPresent.getValue(),msg,studentAcademicNo);
+        ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.FiniShConnection.getValue(),msg,studentAcademicNo);
         sendMsgToHost(message.toJSON());
     }
 
@@ -104,7 +98,6 @@ public class SubmitAttendanceActivity extends BaseActivity {
             sendFinishMessage();
         }
         else {
-
             binding.ivProgress.setVisibility(View.GONE);
             Toast.makeText(getApplicationContext(), event.getHotspotResponse().getMessage(),Toast.LENGTH_SHORT).show();
         }

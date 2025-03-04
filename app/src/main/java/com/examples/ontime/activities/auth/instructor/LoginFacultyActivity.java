@@ -72,7 +72,6 @@ public class LoginFacultyActivity extends BaseActivity {
             HideProgress();
             if (responseObject.getResult().getErrorNumber() == 0 && responseObject.getData()!=null) {
                 if (responseObject.getData().getInstructorModel()!=null){ // save instructor data
-                    Toast.makeText(context,responseObject.getData().getInstructorModel().getInstructorId(),Toast.LENGTH_SHORT).show();
                     saveInstructor(responseObject.getData().getInstructorModel());
                 }
             }

@@ -119,6 +119,7 @@ class StudentMainActivity : BaseActivity() {
     private fun setTabListener() {
         binding.switchClasses.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
+                getClasses()
                 when (tab.position) {
                     0 -> {
                         classesModeList.clear()
@@ -155,7 +156,9 @@ class StudentMainActivity : BaseActivity() {
 
 
     private fun getClassesFromServer(id: String){
-        ShowProgress(getString(R.string.classes), getString(R.string.please_wait), context)
+//        ShowProgress(getString(R.string.classes), getString(R.string.please_wait), context)
+
+        binding.progressParr.visibility = View.VISIBLE
         val requestObjectItem = RequestObject()
         requestObjectItem.requestCode = WebServiceConnection.getClassesForStudents
         requestObjectItem.studentID = id
@@ -165,7 +168,9 @@ class StudentMainActivity : BaseActivity() {
 
     private fun observeData(){
         sViewModel!!.classesOfStudentListDataMLD.observe(this) { responseObject: ResponseObject ->
-            HideProgress()
+//            HideProgress()
+            binding.progressParr.visibility = View.GONE
+
             if (responseObject.result.errorNumber == 0 && (responseObject.data != null)) {
                 if (!responseObject.data.studentRegisteredClassesList.isNullOrEmpty()) {
                     allClassesModelList.clear()

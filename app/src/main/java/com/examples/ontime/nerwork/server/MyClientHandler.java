@@ -38,15 +38,16 @@ public class MyClientHandler implements Runnable {
 
     void handleClientsMessages(){
         try {
-            InputStreamReader inputStreamReader = new InputStreamReader(clientSocket.getInputStream());
-            BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
+            while (true) {
+                InputStreamReader inputStreamReader = new InputStreamReader(clientSocket.getInputStream());
+                BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
 
-            // reading the message
-            String nMessage = bufferedReader.readLine();
-            if (nMessage == null) {
-                // Handle client disconnection
-                return;
-            }
+                // reading the message
+                String nMessage = bufferedReader.readLine();
+                if (nMessage == null) {
+                    // Handle client disconnection
+                    return;
+                }
 
             Log.e("handleClientsMessages", "msg: "+nMessage );
 
@@ -56,13 +57,16 @@ public class MyClientHandler implements Runnable {
             // Read and echo messages
             String serverResponse = "";
 
-            // Send response to client
-//            assert clientMessage != null;
-            if (clientMessage.getMessageType()== ClientMessage.MessageCodes.ConnectionRequest.getValue()){
+
+          assert clientMessage != null;
+           if (clientMessage.getMessageType()== ClientMessage.MessageCodes.ConnectionRequest.getValue()){
                 serverResponse = getSuccessConnectionResponse().toJSON();
-            }
+               out.println(serverResponse);
+           }
             else if (clientMessage.getMessageType()== ClientMessage.MessageCodes.SubmitPresent.getValue()){
                 serverResponse = getSuccessAttendanceResponse().toJSON();
+               out.println(serverResponse);
+
 //                serverResponse = "Received from client: " + nMessage;
             }
             else if (clientMessage.getMessageType()== ClientMessage.MessageCodes.FiniShConnection.getValue()){
@@ -72,7 +76,8 @@ public class MyClientHandler implements Runnable {
             }
             else {
                 serverResponse = "Received from client: " + nMessage;
-            }
+               out.println(serverResponse);
+           }
 
             new Handler(Looper.getMainLooper()).post(() -> {
                 ClientMessage clientMessage11 = ClientMessage.fromJSON(nMessage);
@@ -85,6 +90,7 @@ public class MyClientHandler implements Runnable {
 //            inputStreamReader.close();
 //            clientSocket.close();
         }
+        }
         catch (IOException e) {
             e.printStackTrace();
         }
@@ -96,7 +102,7 @@ public class MyClientHandler implements Runnable {
     }
 
     HotspotResponse getSuccessAttendanceResponse(){
-        return new HotspotResponse(HotspotResponse.ResponseCodes.ConnectionAccepted.getValue(),"Success","Server");
+        return new HotspotResponse(HotspotResponse.ResponseCodes.PresentConfirm.getValue(),"Success","Server");
     }
 
 }

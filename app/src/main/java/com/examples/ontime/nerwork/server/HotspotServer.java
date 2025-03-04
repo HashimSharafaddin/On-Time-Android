@@ -18,13 +18,11 @@ import java.util.concurrent.Executors;
 
 public class HotspotServer {
 
-    public static final int timeout = 10000;
+    public static final int timeout = 2000000;
     public static final int PORT_NUMBER = 2999;
     private ServerSocket serverSocket;
     private Thread serverThread;
     private boolean running = false;
-
-//    private Context context;
 
     public void Start() {
         try {
@@ -44,7 +42,7 @@ public class HotspotServer {
         try {
             while (!serverSocket.isClosed()) {
                 ExecutorService threadPool = Executors.newFixedThreadPool(10); // 10 clients max
-                while (true) {
+//                while (true) {
 
                     Socket clientSocket = serverSocket.accept();
                     clientSocket.setKeepAlive(true);
@@ -59,11 +57,7 @@ public class HotspotServer {
                         EventBus.getDefault().post(new NewClientEnterEvent());
                     });
 
-
-                }
-
-
-
+//                }
             }
         } catch (SocketException e) {
 
@@ -97,18 +91,7 @@ public class HotspotServer {
     }
 
 
-    // notify
-
-//                ConnectionDetails connectionDetails = ConnectionDetails.getInstance();
-//                connectionDetails.setIp(Utils.getIPAddress(true));
-//                connectionDetails.setPort(serverSocket.getLocalPort());
-
-
-//                SocketHolder.setSocket(client);
-//                acceptConnectionTaskUpdate.StartDataTransfer();
-//                logd("Accepted connection");
-
-
+    //
 
 
     private static final String TAG = "===MyServer";

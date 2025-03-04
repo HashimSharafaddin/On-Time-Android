@@ -8,19 +8,14 @@ public class Constants {
     public static final String KEY_SSID = "KEY_SSID ap";
     public static final String KEY_IP = "SERVER_IP";
     public static final int PERMISSIONS_REQUEST = 22;
-
     //milli seconds
     public static final int HOTSPOT_TURN_OFF_WAIT_PERIOD = 3000;
-
     public static final int HOTSPOT_CREATION_STARTED = 1;
     public static final int HOTSPOT_CREATION_SUCCESS = 2;
     public static final int HOTSPOT_CREATION_FAILED = 3;
     public static final int HOTSPOT_TURN_OFF_REQUEST = 4;
     public static final int HOTSPOT_TURN_OFF_FAILED = 5;
     public static final int HOTSPOT_TURN_OFF_SUCCESS = 6;
-
     public static final int WIFI_CONNECTION_SUCCESS = 7;
     public static final int WIFI_CONNECTION_FAILURE = 8;
-
-
 }

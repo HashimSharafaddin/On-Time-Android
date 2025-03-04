@@ -49,8 +49,6 @@
         <activity
             android:name=".activities.student.submitAttendance.SubmitAttendanceActivity"
             android:exported="false" />
-<!--            android:name=".activities.student.sendAttendanceMessage.SendAttendanceActivity"-->
-<!--            android:exported="false" />-->
         <activity
             android:name=".activities.student.main.StudentMainActivity"
             android:exported="false" />

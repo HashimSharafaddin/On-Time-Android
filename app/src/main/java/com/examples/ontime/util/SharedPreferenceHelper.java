@@ -13,7 +13,6 @@ public class SharedPreferenceHelper {
     public static String  isInstructorLoggedIn = "isInstructorLoggedIn";
     public static String  lastDataUpdate = "lastDataUpdate";
 
-
     public static String  studentName = "studentName";
     public static String  studentAcademicNo = "studentAcademicNo";
     public static String  studentID = "studentID";
@@ -25,15 +24,6 @@ public class SharedPreferenceHelper {
         editor.putString(key, value);
         editor.apply();
     }
-
-
-    public static void setSharedPreferenceInt(Context context, String key, int value){
-        SharedPreferences settings = context.getSharedPreferences(PREF_FILE, 0);
-        SharedPreferences.Editor editor = settings.edit();
-        editor.putInt(key, value);
-        editor.apply();
-    }
-
 
     public  static void setSharedPreferenceBoolean(Context context, String key, boolean value){
         SharedPreferences settings = context.getSharedPreferences(PREF_FILE, 0);
@@ -47,13 +37,6 @@ public class SharedPreferenceHelper {
         SharedPreferences settings = context.getSharedPreferences(PREF_FILE, 0);
         return settings.getString(key, defValue);
     }
-
-
-    public static int getSharedPreferenceInt(Context context, String key, int defValue){
-        SharedPreferences settings = context.getSharedPreferences(PREF_FILE, 0);
-        return settings.getInt(key, defValue);
-    }
-
 
     public static boolean getSharedPreferenceBoolean(Context context, String key, boolean defValue){
         SharedPreferences settings = context.getSharedPreferences(PREF_FILE, 0);

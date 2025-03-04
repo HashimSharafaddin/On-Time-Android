@@ -10,6 +10,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.ViewModelProvider
 import com.examples.ontime.nerwork.utils.ConnectionDetails
@@ -97,9 +98,8 @@ class TakeAttendanceActivity : BaseActivity()  {
 
 
 
-
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun initListeners(){
-
         binding.btQrCode.setOnClickListener {
             if (classInfo!=null){
                 requestMultiplePermissions.launch(
@@ -181,11 +181,7 @@ class TakeAttendanceActivity : BaseActivity()  {
 
         apManager.turnOnHotspot(this, { ssid, password ->
             Log.d(TAG, "ssid $ssid password : $password")
-//            val qrCode = generateQRCode(ssid, password)
-//            binding.imgQrCode.setImageBitmap(qrCode)
-
             UpDateQRcode(ssid,password)
-
             createNewLecture()
             binding.btQrCode.visibility = View.GONE
             binding.btnFinish.visibility = View.VISIBLE
@@ -272,20 +268,8 @@ class TakeAttendanceActivity : BaseActivity()  {
             )
             if (SSID != null && PASSWORD != null && IP != "" && IP != null && PORT != -1) {
                 val qrString = bulidString(IP, SSID, PASSWORD, PORT)
-
-
-
-
-//                val bitMatrix = Utils.generateQRCodeImage(qrString, 400, 400)
-//                val height = bitMatrix.height
-//                val width = bitMatrix.width
-//                val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565)
                 val bmp = generateQRCode(qrString!!)
-//                for (x in 0 until width) {
-//                    for (y in 0 until height) {
-//                        bmp.setPixel(x, y, if (bitMatrix[x, y]) Color.BLACK else Color.WHITE)
-//                    }
-//                }
+
                 binding.imgQrCode.setImageBitmap(bmp)
             } else {
                 makeToast("Something went wrong..try again")
@@ -316,7 +300,6 @@ class TakeAttendanceActivity : BaseActivity()  {
         val student  = LectureAttendance()
         student.lecCode = lectureCode
         student.classId = cId
-//        student.classId = classInfo!!.classId
         student.studentId = studentId
         student.studentAcademicNo = academicNo
         student.lecInstructorId = instructorData!!.instructorId
@@ -333,7 +316,7 @@ class TakeAttendanceActivity : BaseActivity()  {
             if (event!!.clientMessage.messageType==MessageCodes.SubmitPresent.value){
                 extractStudentDataFromMessage(event.clientMessage!!.message)
             } else {
-                Toast.makeText(applicationContext, "Message: ${event?.clientMessage}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(applicationContext, "Message: ${event?.clientMessage!!.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -364,7 +347,6 @@ class TakeAttendanceActivity : BaseActivity()  {
         if (class_id != null && user_id != null && academic_no != null) {
             saveNewStudentToLecture(user_id, academic_no, class_id)
         }
-//        else { }
 
     }
 
