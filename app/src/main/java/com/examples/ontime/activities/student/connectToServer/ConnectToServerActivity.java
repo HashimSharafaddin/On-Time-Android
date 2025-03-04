@@ -61,7 +61,7 @@ public class ConnectToServerActivity extends BaseActivity {
 
             WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (!wifiManager.isWifiEnabled()) {
-                Toast.makeText(context, "Turn off WIFI please", Toast.LENGTH_LONG).show();
+                Toast.makeText(context, "Turn on WIFI please", Toast.LENGTH_LONG).show();
                 wifiManager.setWifiEnabled(true); // Enable Wi-Fi if it's disabled
                 startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
                 return;

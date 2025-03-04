@@ -24,6 +24,7 @@ import androidx.core.app.ActivityCompat;
 
 
 import com.examples.ontime.nerwork.utils.ConnectionDetails;
+import com.examples.ontime.util.Constants;
 import com.examples.ontime.util.Utils;
 
 import org.json.JSONObject;
@@ -55,10 +56,11 @@ public class ConnectUsingQR {
             JSONObject jsonObject = new JSONObject(qrCodeString);
 
             // Extract values
-            String ssid = jsonObject.getString("ssid");
-            String password = jsonObject.getString("password");
-            String ip = jsonObject.getString("ip");
-            int port = jsonObject.getInt("port"); // Since port is an integer
+            String ssid = jsonObject.getString(Constants.KEY_SSID);
+            String password = jsonObject.getString(Constants.KEY_PASSWORD);
+            String ip = jsonObject.getString(Constants.KEY_IP);
+            int port = jsonObject.getInt(Constants.KEY_SERVER_PORT); // Since port is an integer
+
 
             connectToWiFi(ssid, password);
 
