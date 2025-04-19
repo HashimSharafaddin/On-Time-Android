@@ -41,7 +41,9 @@ public class ClientSocketManager {
     }
 
     public void connect(String SERVER_IP) {
-        this.SERVER_IP = SERVER_IP;
+        new Thread(() -> {
+
+            this.SERVER_IP = SERVER_IP;
         if (isConnected) return; // Avoid multiple connections
         try {
             socket = new Socket(SERVER_IP, SERVER_PORT);
@@ -55,6 +57,8 @@ public class ClientSocketManager {
         catch (IOException e) {
             e.printStackTrace();
         }
+        }).start();
+
     }
 
 

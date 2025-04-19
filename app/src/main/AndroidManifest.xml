@@ -3,9 +3,18 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.examples.ontime">
 
+
+    <uses-feature
+        android:name="android.hardware.wifi.rtt"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" /> <!-- Needed for Local Only Hotspot -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.MANAGE_WIFI_HOTSPOT" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -15,14 +24,19 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+
     <uses-permission
         android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" /> <!-- Add these 2 permissions below. -->
     <uses-permission
         android:name="android.permission.NEARBY_WIFI_DEVICES"
         android:usesPermissionFlags="neverForLocation"
-        tools:targetApi="s" /> <!-- Needed for Local Only Hotspot -->
-    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+        tools:targetApi="s" />
+
 
     <application
         android:allowBackup="true"
@@ -32,7 +46,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
+        android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true">
+        <activity
+            android:name=".activities.student.excuse.AddExcuseActivity"
+            android:exported="false" />
         <activity
             android:name=".activities.splash.SplashActivity"
             android:exported="true">
@@ -42,7 +60,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".activities.student.classReport.ClassReportActivity"
             android:exported="false" />
@@ -64,12 +81,26 @@
         <activity
             android:name=".activities.instructor.classDetails.InstClassDetailsActivity"
             android:exported="false" />
-
         <activity android:name=".activities.auth.LoginOptionsActivity" />
         <activity android:name=".activities.instructor.main.InstructorMainActivity" />
         <activity android:name=".activities.student.connectToServer.ConnectToServerActivity" />
         <activity android:name=".activities.auth.student.LoginStudentActivity" />
         <activity android:name=".activities.auth.instructor.LoginFacultyActivity" />
+
+
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.examples.ontime.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+
+
     </application>
 
 </manifest>

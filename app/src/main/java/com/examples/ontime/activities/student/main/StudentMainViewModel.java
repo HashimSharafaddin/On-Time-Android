@@ -23,6 +23,8 @@ public class StudentMainViewModel extends BaseViewModel {
     public MutableLiveData<ResponseObject> classReportListDataMLD = new MutableLiveData<>();
 
 
+    public MutableLiveData<ResponseObject> sendExcuseResponseMLD = new MutableLiveData<>();
+
 
 
 

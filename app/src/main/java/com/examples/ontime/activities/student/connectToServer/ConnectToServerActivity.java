@@ -12,7 +12,6 @@ import android.util.Log;
 import android.widget.Toast;
 import androidx.core.app.ActivityCompat;
 import androidx.lifecycle.ViewModelProvider;
-
 import com.examples.ontime.R;
 import com.examples.ontime.activities.base.BaseActivity;
 import com.examples.ontime.activities.student.main.StudentMainViewModel;
@@ -27,7 +26,8 @@ import com.google.zxing.integration.android.IntentResult;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
-public class ConnectToServerActivity extends BaseActivity {
+
+public class ConnectToServerActivity extends BaseActivity  {
 
     private static final String TAG = "===ConnectToServer";
 
@@ -84,15 +84,9 @@ public class ConnectToServerActivity extends BaseActivity {
                 startActivity(intent);
                 return;
             }
-
             openQRScanner();
         });
-
     }
-
-
-
-
 
 
     void openQRScanner(){
@@ -140,10 +134,6 @@ public class ConnectToServerActivity extends BaseActivity {
             }
         }
     }
-
-
-
-
 
 
     @Subscribe

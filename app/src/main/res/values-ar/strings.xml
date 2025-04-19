@@ -61,6 +61,13 @@
     <string name="connection_tip1">Scan the QR code to connect to network.</string>
     <string name="connection_tip2">When you are connected then click Check connection button.</string>
 
-
+    <string name="add_excuse">تقديم عذر</string>
+    <string name="reason_title">سبب الغياب</string>
+    <string name="reason_desc">وصف السبب</string>
+    <string name="attach_img">ارفق صورة توضيحية </string>
+    <string name="take_photo">إلتقاط صورة</string>
+    <string name="choose_gallery_photo">إختيار صورة من المعرض</string>
+    <string name="excuse_undr_rev">العذر المقدم قيد المراجعة</string>
+    <string name="excuse_rejected">تم رفض العذر</string>
 
 </resources>

@@ -1,12 +1,17 @@
 package com.examples.ontime.repository.server.consumer;
 
 
+import com.examples.ontime.repository.server.request.ExcuseRequest;
 import com.examples.ontime.repository.server.request.TransferRequest;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.annotations.Expose;
 
 import java.io.Serializable;
+
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
+import retrofit2.http.Part;
 
 public class RequestObject implements Serializable {
 
@@ -39,6 +44,7 @@ public class RequestObject implements Serializable {
 
     TransferRequest transferRequest;
 
+    ExcuseRequest excuseRequest;
 
 
     public int getRequestCode() {
@@ -100,6 +106,14 @@ public class RequestObject implements Serializable {
 
     public void setTransferRequest(TransferRequest transferRequest) {
         this.transferRequest = transferRequest;
+    }
+
+    public ExcuseRequest getExcuseRequest() {
+        return excuseRequest;
+    }
+
+    public void setExcuseRequest(ExcuseRequest excuseRequest) {
+        this.excuseRequest = excuseRequest;
     }
 
     @Override

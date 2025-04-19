@@ -1,6 +1,4 @@
 package com.examples.ontime.nerwork.server;
-
-
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -16,7 +14,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
-
 
 public class MyClientHandler implements Runnable {
 
@@ -44,10 +41,9 @@ public class MyClientHandler implements Runnable {
 
                 // reading the message
                 String nMessage = bufferedReader.readLine();
-                if (nMessage == null) {
-                    // Handle client disconnection
+                if (nMessage == null)  // Handle client disconnection
                     return;
-                }
+
 
             Log.e("handleClientsMessages", "msg: "+nMessage );
 
@@ -65,7 +61,7 @@ public class MyClientHandler implements Runnable {
            }
             else if (clientMessage.getMessageType()== ClientMessage.MessageCodes.SubmitPresent.getValue()){
                 serverResponse = getSuccessAttendanceResponse().toJSON();
-               out.println(serverResponse);
+//                out.println(serverResponse);
 
 //                serverResponse = "Received from client: " + nMessage;
             }

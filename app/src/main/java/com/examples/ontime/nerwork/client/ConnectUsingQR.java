@@ -1,6 +1,7 @@
 package com.examples.ontime.nerwork.client;
 
 
+import static android.content.Context.SENSOR_SERVICE;
 import static com.examples.ontime.nerwork.utils.WifiUtils.getHotspotIpAddress;
 
 import android.Manifest;
@@ -8,6 +9,10 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -16,9 +21,14 @@ import android.net.wifi.ScanResult;
 import android.net.wifi.WifiConfiguration;
 import android.net.wifi.WifiManager;
 import android.net.wifi.WifiNetworkSpecifier;
+import android.net.wifi.rtt.RangingRequest;
+import android.net.wifi.rtt.RangingResult;
+import android.net.wifi.rtt.RangingResultCallback;
+import android.net.wifi.rtt.WifiRttManager;
 import android.os.Build;
 import android.os.Handler;
 import android.provider.Settings;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -32,6 +42,7 @@ import com.examples.ontime.util.Utils;
 
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ConnectUsingQR {
@@ -42,10 +53,6 @@ public class ConnectUsingQR {
     public ConnectUsingQR(Activity activity) {
         this.activity = activity;
     }
-
-
-
-
 
     public void  startConnection(String qrCodeString){
         extractQrCodeData(qrCodeString);
@@ -63,20 +70,15 @@ public class ConnectUsingQR {
             String password = jsonObject.getString(Constants.KEY_PASSWORD);
             String ip = jsonObject.getString(Constants.KEY_IP);
             int port = jsonObject.getInt(Constants.KEY_SERVER_PORT); // Since port is an integer
-
-
             connectToWiFi(ssid, password);
 
 
         } catch (Exception e) {
             e.printStackTrace();
             Toast.makeText(activity, "Invalid QR Code Data",Toast.LENGTH_SHORT).show();
-//            networkStatus.Failure(1,e);
             System.out.println("Invalid QR Code Data : "+ e.getMessage());
         }
     }
-
-
 
 
 
@@ -188,14 +190,19 @@ public class ConnectUsingQR {
 
 
     String hostIp;
-    void sendConnectionMessage(){
+   public void sendConnectionMessage(){
         if (hostIp==null)
             hostIp = getHotspotIpAddress(activity.getApplicationContext());
 
         if (hostIp!=null){
             ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.ConnectionRequest.getValue(),"ConnectionRequest","1");
-            ClientSocketManager.getInstance().connect(hostIp);
+            ClientSocketManager.getInstance().connect("192.168.137.1");
+//            ClientSocketManager.getInstance().connect(hostIp);
             Handler handler = new Handler();
+
+            handler.postDelayed(() -> {ClientSocketManager.getInstance().sendMessage(message.toJSON());}, 500);
+
+
             handler.postDelayed(() -> {ClientSocketManager.getInstance().sendMessage(message.toJSON());}, 500);
 
         }
@@ -203,6 +210,20 @@ public class ConnectUsingQR {
 
 
 
+    void sendConnectionRequestMsg(){
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) startLoop();
+
+
+        if (hostIp==null) hostIp = getHotspotIpAddress(activity.getApplicationContext());
+
+        if (hostIp!=null){
+            ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.ConnectionRequest.getValue(),"ConnectionRequest","1");
+            ClientSocketManager.getInstance().connect(hostIp);
+            Handler handler = new Handler();
+            handler.postDelayed(() -> {ClientSocketManager.getInstance().sendMessage(message.toJSON());}, 500);
+        }
+    }
 
 
 
@@ -234,6 +255,136 @@ public class ConnectUsingQR {
             Toast.makeText(activity, "Disconnected from Wi-Fi", Toast.LENGTH_SHORT).show();
         }
     }
+
+
+
+/////////////////////////////////////////////////////////////
+
+    private WifiRttManager rttManager;
+    private WifiManager wifiManager;
+    private SensorManager sensorManager;
+    private Sensor accelerometer, magnetometer;
+    private float[] gravity, geomagnetic;
+    private float azimuth; // Direction (° from North)
+    private double distanceMeters = -1;
+    private final Handler handler = new Handler();
+    private final int INTERVAL_MS = 3000; // how often to send updates
+
+
+
+    @RequiresApi(Build.VERSION_CODES.P)
+    void  initCalculations(){
+
+        wifiManager = (WifiManager) activity.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        rttManager = (WifiRttManager) activity.getSystemService(Context.WIFI_RTT_RANGING_SERVICE);
+        sensorManager = (SensorManager) activity.getSystemService(SENSOR_SERVICE);
+
+        accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        magnetometer = sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
+
+        sensorManager.registerListener(new SensorEventListener() {
+            @Override
+            public void onSensorChanged(SensorEvent event) {
+
+                if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) gravity = event.values;
+                if (event.sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) geomagnetic = event.values;
+
+                if (gravity != null && geomagnetic != null) {
+                    float R[] = new float[9];
+                    float I[] = new float[9];
+                    if (SensorManager.getRotationMatrix(R, I, gravity, geomagnetic)) {
+                        float[] orientation = new float[3];
+                        SensorManager.getOrientation(R, orientation);
+                        azimuth = (float) Math.toDegrees(orientation[0]);
+                        azimuth = (azimuth + 360) % 360;
+                    }
+                }
+            }
+            @Override
+            public void onAccuracyChanged(Sensor sensor, int i) {}
+        }, accelerometer, SensorManager.SENSOR_DELAY_UI);
+
+        sensorManager.registerListener(new SensorEventListener() {
+            @Override
+            public void onSensorChanged(SensorEvent event) {
+                if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) gravity = event.values;
+                if (event.sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) geomagnetic = event.values;
+
+                if (gravity != null && geomagnetic != null) {
+                    float R[] = new float[9];
+                    float I[] = new float[9];
+                    if (SensorManager.getRotationMatrix(R, I, gravity, geomagnetic)) {
+                        float[] orientation = new float[3];
+                        SensorManager.getOrientation(R, orientation);
+                        azimuth = (float) Math.toDegrees(orientation[0]);
+                        azimuth = (azimuth + 360) % 360;
+                    }
+                }
+            }
+            @Override
+            public void onAccuracyChanged(Sensor sensor, int i) {}
+        }, magnetometer, SensorManager.SENSOR_DELAY_UI);
+
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            startLoop();
+        }
+
+
+    }
+
+
+
+
+    @RequiresApi(Build.VERSION_CODES.P)
+    private void startLoop() {
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                startRtt();
+                sendConnectionRequestMsg();
+                handler.postDelayed(this, INTERVAL_MS);
+            }
+        }, INTERVAL_MS);
+    }
+
+
+    @RequiresApi(Build.VERSION_CODES.P)
+    private void startRtt() {
+
+        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED ||
+                ActivityCompat.checkSelfPermission(activity, Manifest.permission.NEARBY_WIFI_DEVICES) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+
+        List<ScanResult> rttCapable = new ArrayList<>();
+        for (ScanResult result : wifiManager.getScanResults()) {
+            if (result.is80211mcResponder()) {
+                rttCapable.add(result);
+            }
+        }
+
+        if (rttCapable.isEmpty()) return;
+
+        RangingRequest request = new RangingRequest.Builder().addAccessPoints(rttCapable).build();
+
+        rttManager.startRanging(request, activity.getMainExecutor(), new RangingResultCallback() {
+            @Override
+            public void onRangingResults(@NonNull List<RangingResult> results) {
+                for (RangingResult result : results) {
+                    if (result.getStatus() == RangingResult.STATUS_SUCCESS) {
+                        distanceMeters = result.getDistanceMm() / 1000.0;
+                        Log.d("RTT", "Distance: " + distanceMeters + " m");
+                    }
+                }
+            }
+            @Override
+            public void onRangingFailure(int code) {
+                Log.e("RTT", "Ranging failed: " + code);
+            }
+        });
+    }
+
 
 
 }

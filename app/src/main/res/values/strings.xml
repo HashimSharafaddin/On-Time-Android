@@ -5,11 +5,10 @@
 
     <string name="server_socket">Start Server</string>
 
-<!--    <string name="register_service">REGISTER SERVICE</string>-->
+    <!--    <string name="register_service">REGISTER SERVICE</string>-->
     <string name="start_discovery">Start Discovery</string>
 
     <string name="scan_qr_code">SCAN QR CODE</string>
-
 
 
     <string name="send">Send</string>
@@ -42,8 +41,6 @@
     <string name="login">Login</string>
 
 
-
-
     <string name="turn_on_wifi">Turn on WIFI please</string>
     <string name="turn_off_wifi">Turn off WIFI please</string>
     <string name="turn_on_location">Turn on GPS please</string>
@@ -63,6 +60,19 @@
 
     <string name="connection_tip1">Scan the QR code to connect to network.</string>
     <string name="connection_tip2">When you are connected then click Check connection button.</string>
+
+
+    <string name="add_excuse">Provide an excuse</string>
+    <string name="reason_title">Reason for absence</string>
+    <string name="reason_desc">Describe the reason</string>
+    <string name="attach_img">Attach an illustrative image</string>
+    <string name="take_photo">Take image</string>
+
+    <string name="choose_gallery_photo">Chose photo from gallery</string>
+
+    <string name="excuse_undr_rev">The submitted excuse is under review.</string>
+    <string name="excuse_rejected">The excuse was rejected.</string>
+
 
 
 </resources>

@@ -13,14 +13,8 @@ public class ClassReportModel {
     @SerializedName("lecDate")
     String lecDate;
 
-//    @SerializedName("classroom")
-//    String classroom;
-
-//    @SerializedName("sbjCode")
-//    String sbjCode;
-//
-//    @SerializedName("sbjName")
-//    String sbjName;
+    @SerializedName("subject_id")
+    String subject_id;
 
     @SerializedName("studentId")
     String studentId;
@@ -45,6 +39,18 @@ public class ClassReportModel {
     String studentName;
 
 
+    @SerializedName("hasExcuseFlag")
+    String hasExcuseFlag; // -> 1 = true , 0 = false
+
+
+    @SerializedName("excuseStatus")
+    String excuseStatus; // -> 0 = new , 1 = approved , 2 = Reject
+
+
+    @SerializedName("classId")
+    String classId; // -> 0 = new , 1 = approved , 2 = Reject
+
+
     public String getLecCode() {
         return lecCode;
     }
@@ -64,30 +70,6 @@ public class ClassReportModel {
     public void setLecDate(String lecDate) {
         this.lecDate = lecDate;
     }
-
-//    public String getClassroom() {
-//        return classroom;
-//    }
-//
-//    public void setClassroom(String classroom) {
-//        this.classroom = classroom;
-//    }
-
-//    public String getSbjCode() {
-//        return sbjCode;
-//    }
-//
-//    public void setSbjCode(String sbjCode) {
-//        this.sbjCode = sbjCode;
-//    }
-//
-//    public String getSbjName() {
-//        return sbjName;
-//    }
-//
-//    public void setSbjName(String sbjName) {
-//        this.sbjName = sbjName;
-//    }
 
     public String getStudentId() {
         return studentId;
@@ -144,5 +126,37 @@ public class ClassReportModel {
 
     public void setStudentName(String studentName) {
         this.studentName = studentName;
+    }
+
+    public String getHasExcuseFlag() {
+        return hasExcuseFlag;
+    }
+
+    public void setHasExcuseFlag(String hasExcuseFlag) {
+        this.hasExcuseFlag = hasExcuseFlag;
+    }
+
+    public String getExcuseStatus() {
+        return excuseStatus;
+    }
+
+    public void setExcuseStatus(String excuseStatus) {
+        this.excuseStatus = excuseStatus;
+    }
+
+    public String getClassId() {
+        return classId;
+    }
+
+    public void setClassId(String classId) {
+        this.classId = classId;
+    }
+
+    public String getSubject_id() {
+        return subject_id;
+    }
+
+    public void setSubject_id(String subject_id) {
+        this.subject_id = subject_id;
     }
 }

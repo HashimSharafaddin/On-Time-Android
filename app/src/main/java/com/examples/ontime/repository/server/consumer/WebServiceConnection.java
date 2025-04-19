@@ -25,10 +25,11 @@ public class WebServiceConnection {
     public static final int transferLectures = 4;
     public static final int getClassesForStudents = 5;
     public static final int getClassesReportForStudents = 6;
+    public static final int addExcuse = 10;
 
 
     private ApiInterface apiService;
-    private String Server_URL = "http://192.168.1.4/smartAttendance/";
+    private String Server_URL = "http://192.168.1.2/smartAttendance/";
 
     public WebServiceConnection() {
          initRetrofit();
@@ -100,6 +101,17 @@ public class WebServiceConnection {
 
             case getClassesReportForStudents:
                 apiService.getClassReport(requestObject.toString()).enqueue(new ResponseCallBacks(data, requestObject));
+                break;
+
+            case addExcuse:
+                apiService.uploadExcuse(requestObject.getExcuseRequest().getStudentId(),
+                requestObject.getExcuseRequest().getClassId(),
+                requestObject.getExcuseRequest().getLecId(),
+                requestObject.getExcuseRequest().getLecCode(),
+                requestObject.getExcuseRequest().getTitle(),
+                requestObject.getExcuseRequest().getBody(),
+                requestObject.getExcuseRequest().getPhoto()
+                ).enqueue(new ResponseCallBacks(data, requestObject));
                 break;
         }
     }

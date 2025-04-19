@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.examples.ontime.R;
 import com.examples.ontime.activities.student.classReport.ClassReportActivity;
 import com.examples.ontime.activities.student.connectToServer.ConnectToServerActivity;
+import com.examples.ontime.activities.student.submitAttendance.SubmitAttendanceActivity;
 import com.examples.ontime.repository.server.model.StudentClassModel;
 import com.examples.ontime.util.CommonMethods;
 
@@ -69,9 +70,12 @@ public class StudentClassesAdapter extends RecyclerView.Adapter<StudentClassesAd
         holder.btnPresentClass.setOnClickListener(view -> {
             // go to connect to server
 
-            Intent intent = new Intent(mContext, ConnectToServerActivity.class);
+//            Intent intent = new Intent(mContext, ConnectToServerActivity.class);
+            Intent intent = new Intent(mContext, SubmitAttendanceActivity.class);
             intent.putExtra("c_id", model.getClassId());
             mContext.startActivity(intent);
+
+
 
         });
 
