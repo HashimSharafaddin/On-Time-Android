@@ -196,12 +196,8 @@ public class ConnectUsingQR {
 
         if (hostIp!=null){
             ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.ConnectionRequest.getValue(),"ConnectionRequest","1");
-            ClientSocketManager.getInstance().connect("192.168.137.1");
-//            ClientSocketManager.getInstance().connect(hostIp);
+            ClientSocketManager.getInstance().connect(hostIp);
             Handler handler = new Handler();
-
-            handler.postDelayed(() -> {ClientSocketManager.getInstance().sendMessage(message.toJSON());}, 500);
-
 
             handler.postDelayed(() -> {ClientSocketManager.getInstance().sendMessage(message.toJSON());}, 500);
 
@@ -212,7 +208,7 @@ public class ConnectUsingQR {
 
     void sendConnectionRequestMsg(){
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) startLoop();
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) startLoop();
 
 
         if (hostIp==null) hostIp = getHotspotIpAddress(activity.getApplicationContext());

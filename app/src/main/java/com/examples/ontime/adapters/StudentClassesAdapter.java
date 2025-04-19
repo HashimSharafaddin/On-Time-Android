@@ -70,8 +70,8 @@ public class StudentClassesAdapter extends RecyclerView.Adapter<StudentClassesAd
         holder.btnPresentClass.setOnClickListener(view -> {
             // go to connect to server
 
-//            Intent intent = new Intent(mContext, ConnectToServerActivity.class);
-            Intent intent = new Intent(mContext, SubmitAttendanceActivity.class);
+            Intent intent = new Intent(mContext, ConnectToServerActivity.class);
+//            Intent intent = new Intent(mContext, SubmitAttendanceActivity.class);
             intent.putExtra("c_id", model.getClassId());
             mContext.startActivity(intent);
 

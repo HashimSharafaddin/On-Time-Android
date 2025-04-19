@@ -70,8 +70,8 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
 
     void initListeners(){
         binding.btnPresent.setOnClickListener(view -> {
-//            sendAttendanceMessage();
-            initCalculations();
+            sendAttendanceMessage();
+//            initCalculations();
 
         });
 
