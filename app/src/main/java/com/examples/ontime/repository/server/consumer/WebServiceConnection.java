@@ -1,7 +1,10 @@
 package com.examples.ontime.repository.server.consumer;
 
+import static com.examples.ontime.util.Constants.HostUrl;
+
 import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 
 import com.examples.ontime.repository.server.response.ResponseObject;
@@ -29,7 +32,7 @@ public class WebServiceConnection {
 
 
     private ApiInterface apiService;
-    private String Server_URL = "http://192.168.1.2/smartAttendance/";
+    private String Server_URL = HostUrl;
 
     public WebServiceConnection() {
          initRetrofit();
@@ -47,7 +50,6 @@ public class WebServiceConnection {
 
         HttpLoggingInterceptor interceptorBody = new HttpLoggingInterceptor();
         interceptorBody.setLevel(HttpLoggingInterceptor.Level.BODY);
-
 
         OkHttpClient client = new OkHttpClient.Builder()
                 .connectTimeout(120, TimeUnit.SECONDS)
@@ -126,7 +128,7 @@ public class WebServiceConnection {
         }
 
         @Override
-        public void onResponse(Call<ResponseObject> call, Response<ResponseObject> response) {
+        public void onResponse(@NonNull Call<ResponseObject> call, @NonNull Response<ResponseObject> response) {
             try {
                 if(response.isSuccessful()) {
                     HandleResponse(response.body());

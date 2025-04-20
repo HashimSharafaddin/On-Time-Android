@@ -3,12 +3,20 @@ package com.examples.ontime.util;
 
 public class Constants {
 
+
+    public static final String HostUrl ="http://192.168.1.2/smartAttendance/";
+    public static final double allowedHostDistance = 2.0;
+
+
     public static final String KEY_SERVER_PORT = "KEY_SERVER_PORT";
     public static  final String KEY_PASSWORD = "KEY_PASSWORD";
     public static final String KEY_SSID = "KEY_SSID ap";
     public static final String KEY_IP = "SERVER_IP";
-    public static final int PERMISSIONS_REQUEST = 22;
-    //milli seconds
+
+
+
+
+
     public static final int HOTSPOT_TURN_OFF_WAIT_PERIOD = 3000;
     public static final int HOTSPOT_CREATION_STARTED = 1;
     public static final int HOTSPOT_CREATION_SUCCESS = 2;

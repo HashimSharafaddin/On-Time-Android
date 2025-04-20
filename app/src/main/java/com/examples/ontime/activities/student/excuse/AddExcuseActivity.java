@@ -113,8 +113,8 @@ public class AddExcuseActivity extends BaseActivity {
 
         String studentId = SharedPreferenceHelper.getSharedPreferenceString(this, SharedPreferenceHelper.studentID,"");
 
-        String title = binding.edExTitle.getEditText().getText().toString();
-        String body = binding.edExDesc.getEditText().getText().toString();
+        String title = Objects.requireNonNull(binding.edExTitle.getEditText()).getText().toString();
+        String body = Objects.requireNonNull(binding.edExDesc.getEditText()).getText().toString();
 
         RequestBody studentIdBody = RequestBody.create(MediaType.parse("text/plain"), studentId);
         RequestBody classIdBody = RequestBody.create(MediaType.parse("text/plain"), getIntent().getStringExtra("c_id"));

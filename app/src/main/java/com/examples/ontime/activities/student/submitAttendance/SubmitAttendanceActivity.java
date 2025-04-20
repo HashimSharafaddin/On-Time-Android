@@ -1,14 +1,11 @@
 package com.examples.ontime.activities.student.submitAttendance;
 
-import static com.examples.ontime.nerwork.utils.WifiUtils.getHotspotIpAddress;
 import static com.examples.ontime.util.SharedPreferenceHelper.studentAcademicNo;
 import static com.examples.ontime.util.SharedPreferenceHelper.studentID;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 import androidx.lifecycle.ViewModelProvider;
-
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
@@ -18,6 +15,7 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.net.wifi.ScanResult;
+import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.net.wifi.rtt.RangingRequest;
 import android.net.wifi.rtt.RangingResult;
@@ -26,14 +24,13 @@ import android.net.wifi.rtt.WifiRttManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
-
 import com.examples.ontime.activities.base.BaseActivity;
 import com.examples.ontime.activities.student.main.StudentMainActivity;
 import com.examples.ontime.activities.student.main.StudentMainViewModel;
-
 import com.examples.ontime.databinding.ActivitySubmitAttendanceBinding;
 import com.examples.ontime.event.MessageFromServerEvent;
 import com.examples.ontime.nerwork.client.ClientMessage;
@@ -41,12 +38,12 @@ import com.examples.ontime.nerwork.client.ClientSocketManager;
 import com.examples.ontime.nerwork.client.ConnectUsingQR;
 import com.examples.ontime.nerwork.server.HotspotResponse;
 import com.examples.ontime.util.SharedPreferenceHelper;
-
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
-
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+
 
 public class SubmitAttendanceActivity extends BaseActivity implements SensorEventListener {
     ActivitySubmitAttendanceBinding binding;
@@ -58,6 +55,9 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
         binding = ActivitySubmitAttendanceBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         initListeners();
+        startSensors();
+        // Start
+        rssiHandler.post(rssiPoller);
     }
 
     @Override
@@ -70,9 +70,8 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
 
     void initListeners(){
         binding.btnPresent.setOnClickListener(view -> {
+            getRSSI();
             sendAttendanceMessage();
-//            initCalculations();
-
         });
 
         binding.btnFinish.setOnClickListener(view -> {
@@ -95,7 +94,7 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
         String classID = getIntent().getStringExtra("c_id");
         String msg = "class_id="+classID+"&user_id="+sId+"&academic_no="+sAcademicNo;
 
-        ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.SubmitPresent.getValue(),msg,studentAcademicNo);
+        ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.SubmitPresent.getValue(),msg,sId);
         message.setDistance(distanceMeters);
         message.setDirection(azimuth);
 
@@ -105,8 +104,9 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
 
 
     void sendFinishMessage(){
+        String sId = SharedPreferenceHelper.getSharedPreferenceString(this,studentID,"");
         String msg = "Finish";
-        ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.FiniShConnection.getValue(),msg,studentAcademicNo);
+        ClientMessage message = new ClientMessage(ClientMessage.MessageCodes.FiniShConnection.getValue(),msg,sId);
         sendMsgToHost(message.toJSON());
     }
 
@@ -117,20 +117,25 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
         if (event.getHotspotResponse().getResponseCode()== HotspotResponse.ResponseCodes.PresentConfirm.getValue()){
             binding.llPresent.setVisibility(View.GONE);
             binding.llSuccess.setVisibility(View.VISIBLE);
+            rssiHandler.removeCallbacks(rssiPoller);
             sendFinishMessage();
+        }
+        else  if (event.getHotspotResponse().getResponseCode()== HotspotResponse.ResponseCodes.error.getValue()) {
+            binding.ivProgress.setVisibility(View.GONE);
+            binding.llPresent.setVisibility(View.VISIBLE);
+            Toast.makeText(getApplicationContext(), event.getHotspotResponse().getMessage(),Toast.LENGTH_SHORT).show();
         }
         else {
             binding.ivProgress.setVisibility(View.GONE);
+            binding.llPresent.setVisibility(View.VISIBLE);
             Toast.makeText(getApplicationContext(), event.getHotspotResponse().getMessage(),Toast.LENGTH_SHORT).show();
         }
     }
 
 
+/// ///////////////////////////////////////////////////////
 
 
-/////////////////////////////////////////////////////////////
-
-    private WifiRttManager rttManager;
     private WifiManager wifiManager;
     private SensorManager sensorManager;
     private Sensor accelerometer, magnetometer;
@@ -138,8 +143,67 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
     private float azimuth; // Direction (° from North)
     private double distanceMeters = -1;
     private final int INTERVAL_MS = 3000; // how often to send updates
+    private final Handler rssiHandler = new Handler(Looper.getMainLooper());
+    private final int RSSI_POLL_INTERVAL_MS = 1000; // 1 second
 
 
+    private static final int MAX_RSSI_HISTORY = 20;
+    private final LinkedList<Integer> rssiHistory = new LinkedList<>();
+
+    void getRSSI(){
+        double smoothedRssi = getAverageRssi();
+        int txPower = -50; // Default RSSI at 1 meter, adjust based on testing or documentation
+        double pathLossExponent = 2.0; // Free space = 2. Indoor walls = 2.7 to 4
+        distanceMeters = Math.pow(10.0, ((txPower - smoothedRssi) / (10.0 * pathLossExponent)));
+    }
+
+    private final Runnable rssiPoller = new Runnable() {
+        @Override
+        public void run() {
+            startCalculateRSSI();
+            rssiHandler.postDelayed(this, RSSI_POLL_INTERVAL_MS);
+        }
+    };
+
+
+    void startCalculateRSSI(){
+        wifiManager = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        WifiInfo wifiInfo = wifiManager.getConnectionInfo();
+        int rssi = wifiInfo.getRssi(); // in dBm
+        addRssiReading(rssi); // or updateRssiWithEMA(rssi)
+    }
+
+    public void addRssiReading(int rssi) {
+        if (rssiHistory.size() >= MAX_RSSI_HISTORY) {
+            rssiHistory.removeFirst();
+        }
+        rssiHistory.add(rssi);
+    }
+
+    public double getAverageRssi() {
+        int sum = 0;
+        for (int r : rssiHistory) {
+            sum += r;
+        }
+        return rssiHistory.isEmpty() ? -100 : (double) sum / rssiHistory.size();
+    }
+
+
+    void startSensors(){
+        sensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);
+        accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        magnetometer = sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
+        sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
+        sensorManager.registerListener(this, magnetometer, SensorManager.SENSOR_DELAY_UI);
+
+    }
+
+
+
+/////////////////////////////////////////////////////////////
+
+
+private WifiRttManager rttManager;
 
 
     void  initCalculations(){
@@ -171,7 +235,7 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
             @Override
             public void run() {
                 startRtt();
-                sendAttendanceMessage();
+//                sendAttendanceMessage();
                 handler.postDelayed(this, INTERVAL_MS);
             }
         }, INTERVAL_MS);
@@ -258,6 +322,7 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
 
 
 
+/// ////////////////////////////////////////
 
 
     @Override
@@ -274,6 +339,8 @@ public class SubmitAttendanceActivity extends BaseActivity implements SensorEven
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this);
         }
+        // Stop (e.g., in onDestroy)
+        rssiHandler.removeCallbacks(rssiPoller);
         super.onStop();
     }
 

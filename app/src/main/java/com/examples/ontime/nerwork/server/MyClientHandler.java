@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.examples.ontime.event.ClientMessageEvent;
 import com.examples.ontime.nerwork.client.ClientMessage;
+import com.examples.ontime.util.Constants;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -32,7 +33,6 @@ public class MyClientHandler implements Runnable {
     }
 
 
-
     void handleClientsMessages(){
         try {
             while (true) {
@@ -50,8 +50,10 @@ public class MyClientHandler implements Runnable {
             ClientMessage clientMessage =  ClientMessage.fromJSON(nMessage);
             PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true);
 
-            // Read and echo messages
-            String serverResponse = "";
+//             Read and echo messages
+
+                String serverResponse = "";
+
 
 
           assert clientMessage != null;
@@ -60,13 +62,15 @@ public class MyClientHandler implements Runnable {
                out.println(serverResponse);
            }
             else if (clientMessage.getMessageType()== ClientMessage.MessageCodes.SubmitPresent.getValue()){
-                serverResponse = getSuccessAttendanceResponse().toJSON();
+                if (clientMessage.getDistance() < Constants.allowedHostDistance) {
+                    serverResponse = getSuccessAttendanceResponse().toJSON();
+                }
 //                out.println(serverResponse);
-
 //                serverResponse = "Received from client: " + nMessage;
             }
             else if (clientMessage.getMessageType()== ClientMessage.MessageCodes.FiniShConnection.getValue()){
-                inputStreamReader.close();
+               // finally it is very important that you close the sockets
+               inputStreamReader.close();
                 clientSocket.close();
                 return;
             }
@@ -75,17 +79,27 @@ public class MyClientHandler implements Runnable {
                out.println(serverResponse);
            }
 
-            new Handler(Looper.getMainLooper()).post(() -> {
+
+            boolean isInTheRange;
+
+            if (clientMessage.getDistance() > Constants.allowedHostDistance) {
+                isInTheRange = false;
+                serverResponse = getAwayDistanceResponse().toJSON();
+            } else {
+                isInTheRange = true;
+            }
+
+
+                new Handler(Looper.getMainLooper()).post(() -> {
                 ClientMessage clientMessage11 = ClientMessage.fromJSON(nMessage);
-                EventBus.getDefault().post(new ClientMessageEvent(clientMessage11));
+                if (isInTheRange)
+                    EventBus.getDefault().post(new ClientMessageEvent(clientMessage11));
             });
 
+            // send response to client
             out.println(serverResponse);
-            // finally it is very important
-            // that you close the sockets
-//            inputStreamReader.close();
-//            clientSocket.close();
-        }
+
+            }
         }
         catch (IOException e) {
             e.printStackTrace();
@@ -99,6 +113,10 @@ public class MyClientHandler implements Runnable {
 
     HotspotResponse getSuccessAttendanceResponse(){
         return new HotspotResponse(HotspotResponse.ResponseCodes.PresentConfirm.getValue(),"Success","Server");
+    }
+
+    HotspotResponse getAwayDistanceResponse(){
+        return new HotspotResponse(HotspotResponse.ResponseCodes.error.getValue(),"You must be near the instructor","Server");
     }
 
 }
